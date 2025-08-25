@@ -1,9 +1,17 @@
-#include "usermaze.h"
 #include <fstream>
+#include <limits>
 
-UserMaze::UserMaze(std::string filename) : filename_(filename) {}
+#include "usermaze.h"
 
-void UserMaze::InitialiseGraph() {
+#include "cellborder.h"
+
+UserMaze::UserMaze(std::string filename)
+    : filename_(filename)
+{
+}
+
+void UserMaze::InitialiseGraph()
+{
   Maze::InitialiseGraph();
 
   std::ifstream in(filename_);
@@ -45,7 +53,7 @@ void UserMaze::InitialiseGraph() {
   }
 }
 
-std::tuple<double, double, double, double> UserMaze::GetCoordinateBounds()
-    const {
+std::tuple<double, double, double, double> UserMaze::GetCoordinateBounds() const
+{
   return std::make_tuple(xmin_, ymin_, xmax_, ymax_);
 }

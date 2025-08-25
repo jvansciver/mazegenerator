@@ -1,8 +1,10 @@
-#include "looperasedrandomwalk.h"
 #include <algorithm>
 
+#include "looperasedrandomwalk.h"
+
 std::vector<std::pair<int, int>> LoopErasedRandomWalk::SpanningTree(
-    int vertices, const Graph& adjacencylist) {
+    int vertices, const Graph& adjacencylist)
+{
   spanningtree.clear();
   visited = std::vector<int>(vertices, 0);
 
@@ -11,7 +13,8 @@ std::vector<std::pair<int, int>> LoopErasedRandomWalk::SpanningTree(
   shuffle(nodes.begin(), nodes.end(), generator);
   visited[nodes[0]] = 1;
   for (int round = 1, i = 1; i < vertices; ++i) {
-    if (visited[nodes[i]]) continue;
+    if (visited[nodes[i]])
+      continue;
     ++round;
     LERW(nodes[i], round, adjacencylist);
   }
@@ -19,8 +22,10 @@ std::vector<std::pair<int, int>> LoopErasedRandomWalk::SpanningTree(
   return spanningtree;
 }
 
-void LoopErasedRandomWalk::LERW(int vertex, int round,
-                                const Graph& adjacencylist) {
+void LoopErasedRandomWalk::LERW(int vertex,
+                                int round,
+                                const Graph& adjacencylist)
+{
   std::vector<int> current;
 
   while (!visited[vertex]) {

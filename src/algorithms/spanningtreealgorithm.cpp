@@ -1,5 +1,6 @@
 #include "spanningtreealgorithm.h"
 
-SpanningtreeAlgorithm::SpanningtreeAlgorithm() {
+SpanningtreeAlgorithm::SpanningtreeAlgorithm()
+{
   generator = std::mt19937(randomdevice());
 }

@@ -1,9 +1,10 @@
-#include "breadthfirstsearch.h"
 #include <algorithm>
-#include <iostream>
+
+#include "breadthfirstsearch.h"
 
 std::vector<std::pair<int, int>> BreadthFirstSearch::SpanningTree(
-    int vertices, const Graph& adjacencylist) {
+    int vertices, const Graph& adjacencylist)
+{
   visited = std::vector<bool>(vertices, false);
 
   int startvertex =
@@ -16,7 +17,8 @@ std::vector<std::pair<int, int>> BreadthFirstSearch::SpanningTree(
     for (auto vertex : currentlevel) {
       for (const auto& edge : adjacencylist[vertex]) {
         int nextvertex = std::get<0>(edge);
-        if (nextvertex < 0 or visited[nextvertex]) continue;
+        if (nextvertex < 0 or visited[nextvertex])
+          continue;
         visited[nextvertex] = true;
         spanningtree.push_back({vertex, nextvertex});
         nextlevel.push_back(nextvertex);

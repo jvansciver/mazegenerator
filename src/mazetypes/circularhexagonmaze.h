@@ -3,11 +3,12 @@
 
 #include "hexagonalmaze.h"
 
-class CircularHexagonMaze : public HexagonalMaze {
- public:
+class CircularHexagonMaze : public HexagonalMaze
+{
+public:
   CircularHexagonMaze(int);
 
- protected:
+protected:
   virtual std::shared_ptr<CellBorder> GetEdge(int, int, int, int) const;
   virtual std::tuple<double, double, double, double> GetCoordinateBounds()
       const;

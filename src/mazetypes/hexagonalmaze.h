@@ -1,14 +1,17 @@
 #ifndef HEXAGONALMAZE_H
 #define HEXAGONALMAZE_H
 
-#include "maze.h"
+#include <tuple>
 
-class HexagonalMaze : public Maze {
- public:
+#include "../maze/maze.h"
+
+class HexagonalMaze : public Maze
+{
+public:
   HexagonalMaze(int);
   virtual void InitialiseGraph();
 
- protected:
+protected:
   int size_;
 
   virtual std::shared_ptr<CellBorder> GetEdge(int, int, int, int) const;

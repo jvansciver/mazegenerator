@@ -1,13 +1,20 @@
-#include "hexagonalmaze.h"
 #include <cmath>
 #include <iostream>
 
-HexagonalMaze::HexagonalMaze(int size) : Maze(6 * size * size), size_(size) {
+#include "hexagonalmaze.h"
+
+#include "cellborder.h"
+
+HexagonalMaze::HexagonalMaze(int size)
+    : Maze(6 * size * size)
+    , size_(size)
+{
   startvertex_ = VertexIndex(0, 1, size_ - 1, 0);
   endvertex_ = VertexIndex(3, 1, size_ - 1, 0);
 }
 
-void HexagonalMaze::InitialiseGraph() {
+void HexagonalMaze::InitialiseGraph()
+{
   Maze::InitialiseGraph();
 
   // Hexagon can be split into 6 triangular sectors
@@ -71,8 +78,11 @@ void HexagonalMaze::InitialiseGraph() {
   }
 }
 
-std::shared_ptr<CellBorder> HexagonalMaze::GetEdge(int sector, int row,
-                                                   int column, int edge) const {
+std::shared_ptr<CellBorder> HexagonalMaze::GetEdge(int sector,
+                                                   int row,
+                                                   int column,
+                                                   int edge) const
+{
   // Coordinates of vertices of 0th sector
   double x1 = 0, y1 = 0, x2 = -size_ / 2.0, y2 = sqrt(3) * x2, x3 = -x2,
          y3 = y2;
@@ -104,22 +114,28 @@ std::shared_ptr<CellBorder> HexagonalMaze::GetEdge(int sector, int row,
   // Finally rotate to actual sector
   double theta = sector * M_PI / 3, sintheta = sin(theta),
          costheta = cos(theta);
-  return std::make_shared<LineBorder>(
-      ex1 * costheta - ey1 * sintheta, ex1 * sintheta + ey1 * costheta,
-      ex2 * costheta - ey2 * sintheta, ex2 * sintheta + ey2 * costheta);
+  return std::make_shared<LineBorder>(ex1 * costheta - ey1 * sintheta,
+                                      ex1 * sintheta + ey1 * costheta,
+                                      ex2 * costheta - ey2 * sintheta,
+                                      ex2 * sintheta + ey2 * costheta);
 }
 
-int HexagonalMaze::VertexIndex(int sector, int updown, int row,
-                               int column) const {
+int HexagonalMaze::VertexIndex(int sector,
+                               int updown,
+                               int row,
+                               int column) const
+{
   int vertexindex = sector * size_ * size_;
-  if (updown == 1) vertexindex += (size_ * (size_ + 1)) / 2;
+  if (updown == 1)
+    vertexindex += (size_ * (size_ + 1)) / 2;
   vertexindex += (row * (row + 1)) / 2 + column;
 
   return vertexindex;
 }
 
 std::tuple<double, double, double, double> HexagonalMaze::GetCoordinateBounds()
-    const {
-  return std::make_tuple(-size_, -sqrt(3) / 2 * size_, size_,
-                         sqrt(3) / 2 * size_);
+    const
+{
+  return std::make_tuple(
+      -size_, -sqrt(3) / 2 * size_, size_, sqrt(3) / 2 * size_);
 }

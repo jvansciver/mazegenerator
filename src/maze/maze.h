@@ -2,23 +2,26 @@
 #define MAZE_H
 
 #ifndef M_PI
-#define M_PI 3.1415926
+#  define M_PI 3.1415926
 #endif
 
-#include "cellborder.h"
-#include "spanningtreealgorithm.h"
-#include <memory>
+#include <string>
 #include <vector>
 
-class Maze {
- public:
+#include "mazefwds.h"
+
+class SpanningtreeAlgorithm;
+
+class Maze
+{
+public:
   Maze(int = 0, int = 0, int = 1);
   void GenerateMaze(SpanningtreeAlgorithm*);
   void PrintMazeGnuplot(const std::string&, bool = false) const;
   void PrintMazeSVG(const std::string&, bool = false) const;
   virtual void InitialiseGraph() = 0;
 
- protected:
+protected:
   // Solving a maze is equivalent to finding a path in a graph
   int vertices_;
   Graph adjacencylist_, solution_;

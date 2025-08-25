@@ -1,56 +1,75 @@
-#include "maze.h"
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+
+#include "maze.h"
+
+#include "cellborder.h"
 #include "depthfirstsearch.h"
+#include "spanningtreealgorithm.h"
 
 Maze::Maze(int vertices, int startvertex, int endvertex)
-    : vertices_(vertices), startvertex_(startvertex), endvertex_(endvertex) {}
+    : vertices_(vertices)
+    , startvertex_(startvertex)
+    , endvertex_(endvertex)
+{
+}
 
-void Maze::InitialiseGraph() {
+void Maze::InitialiseGraph()
+{
   adjacencylist_.clear();
   adjacencylist_.resize(vertices_);
 }
 
-void Maze::GenerateMaze(SpanningtreeAlgorithm* algorithm) {
+void Maze::GenerateMaze(SpanningtreeAlgorithm* algorithm)
+{
   auto spanningtree = algorithm->SpanningTree(vertices_, adjacencylist_);
   Solve(spanningtree);
   RemoveBorders(spanningtree);
 }
 
-void Maze::Solve(const std::vector<std::pair<int, int>>& edges) {
+void Maze::Solve(const std::vector<std::pair<int, int>>& edges)
+{
   Graph spanningtreegraph(vertices_);
   for (const auto& [u, v] : edges) {
     spanningtreegraph[u].push_back(
-        *std::find_if(adjacencylist_[u].begin(), adjacencylist_[u].end(),
+        *std::find_if(adjacencylist_[u].begin(),
+                      adjacencylist_[u].end(),
                       [v = v](const Edge& e) { return std::get<0>(e) == v; }));
     spanningtreegraph[v].push_back(
-        *std::find_if(adjacencylist_[v].begin(), adjacencylist_[v].end(),
+        *std::find_if(adjacencylist_[v].begin(),
+                      adjacencylist_[v].end(),
                       [u = u](const Edge& e) { return std::get<0>(e) == u; }));
   }
 
   DepthFirstSearch D;
   auto parent = D.Solve(vertices_, spanningtreegraph, startvertex_);
   solution_ = Graph(vertices_);
-  for(int u = endvertex_; parent[u]!=u; u=parent[u]) {
+  for (int u = endvertex_; parent[u] != u; u = parent[u]) {
     solution_[u].push_back(*std::find_if(
-        spanningtreegraph[u].begin(), spanningtreegraph[u].end(),
+        spanningtreegraph[u].begin(),
+        spanningtreegraph[u].end(),
         [u, &parent](const Edge& e) { return std::get<0>(e) == parent[u]; }));
   }
 }
 
-void Maze::RemoveBorders(const std::vector<std::pair<int, int>>& edges) {
+void Maze::RemoveBorders(const std::vector<std::pair<int, int>>& edges)
+{
   for (const auto& [u, v] : edges) {
-    adjacencylist_[u].erase(
-        std::find_if(adjacencylist_[u].begin(), adjacencylist_[u].end(),
-                     [v = v](const Edge& e) { return std::get<0>(e) == v; }));
-    adjacencylist_[v].erase(
-        std::find_if(adjacencylist_[v].begin(), adjacencylist_[v].end(),
-                     [u = u](const Edge& e) { return std::get<0>(e) == u; }));
+    adjacencylist_[u].erase(std::find_if(adjacencylist_[u].begin(),
+                                         adjacencylist_[u].end(),
+                                         [v = v](const Edge& e)
+                                         { return std::get<0>(e) == v; }));
+    adjacencylist_[v].erase(std::find_if(adjacencylist_[v].begin(),
+                                         adjacencylist_[v].end(),
+                                         [u = u](const Edge& e)
+                                         { return std::get<0>(e) == u; }));
   }
 }
 
-void Maze::PrintMazeGnuplot(const std::string& outputprefix, bool solution) const {
+void Maze::PrintMazeGnuplot(const std::string& outputprefix,
+                            bool solution) const
+{
   std::ofstream gnuplotfile(outputprefix + ".plt");
   if (!gnuplotfile) {
     std::cerr << "Error opening " << outputprefix << ".plt for writing.\n";
@@ -90,7 +109,8 @@ void Maze::PrintMazeGnuplot(const std::string& outputprefix, bool solution) cons
   gnuplotfile << "set output\n";
 }
 
-void Maze::PrintMazeSVG(const std::string& outputprefix, bool solution) const {
+void Maze::PrintMazeSVG(const std::string& outputprefix, bool solution) const
+{
   std::ofstream svgfile(outputprefix + ".svg");
   if (!svgfile) {
     std::cerr << "Error opening " << outputprefix << ".svg for writing.\n";

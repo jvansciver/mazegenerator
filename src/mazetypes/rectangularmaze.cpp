@@ -1,15 +1,21 @@
 #include "rectangularmaze.h"
 
-RectangularMaze::RectangularMaze(int width, int height)
-    : Maze(width * height, 0, width * height - 1),
-      width_(width),
-      height_(height) {}
+#include "cellborder.h"
 
-int RectangularMaze::VertexIndex(int row, int column) {
+RectangularMaze::RectangularMaze(int width, int height)
+    : Maze(width * height, 0, width * height - 1)
+    , width_(width)
+    , height_(height)
+{
+}
+
+int RectangularMaze::VertexIndex(int row, int column)
+{
   return row * width_ + column;
 }
 
-void RectangularMaze::InitialiseGraph() {
+void RectangularMaze::InitialiseGraph()
+{
   Maze::InitialiseGraph();
 
   // Lower and upper boundaries
@@ -52,6 +58,7 @@ void RectangularMaze::InitialiseGraph() {
 }
 
 std::tuple<double, double, double, double>
-RectangularMaze::GetCoordinateBounds() const {
+RectangularMaze::GetCoordinateBounds() const
+{
   return std::make_tuple(0, 0, width_, height_);
 }

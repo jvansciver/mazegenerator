@@ -1,15 +1,18 @@
-#include "prim.h"
 #include <algorithm>
 
-std::vector<std::pair<int, int>> Prim::SpanningTree(
-    int vertices, const Graph& adjacencylist) {
+#include "prim.h"
+
+std::vector<std::pair<int, int>> Prim::SpanningTree(int vertices,
+                                                    const Graph& adjacencylist)
+{
   spanningtree.clear();
 
   PrimAlgorithm(vertices, adjacencylist);
   return spanningtree;
 }
 
-void Prim::PrimAlgorithm(int vertices, const Graph& adjacencylist) {
+void Prim::PrimAlgorithm(int vertices, const Graph& adjacencylist)
+{
   std::vector<bool> visited(vertices, false);
   std::vector<std::pair<int, int>> boundary;
   int vertex = std::uniform_int_distribution<int>(0, vertices - 1)(generator);
@@ -26,7 +29,8 @@ void Prim::PrimAlgorithm(int vertices, const Graph& adjacencylist) {
       int index =
           std::uniform_int_distribution<int>(0, boundary.size() - 1)(generator);
       std::swap(boundary[index], boundary.back());
-      if (!visited[boundary.back().second]) nextedge = boundary.back();
+      if (!visited[boundary.back().second])
+        nextedge = boundary.back();
       boundary.pop_back();
     } while (nextedge.first == -1);
 

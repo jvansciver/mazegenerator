@@ -4,7 +4,7 @@
 ![Maze types](/examples/mazes.png "Maze types")
 
 Maze generator can create rectangular, hexagonal, honeycomb, circular, and
-triangular mazes.  Maze generation can be done using Kruskal's algorithm,
+triangular mazes. Maze generation can be done using Kruskal's algorithm,
 depth-first search, breadth-first search, loop-erased random walk or Prim's
 algorithm. Mazes can be rendered in svg or png format (using gnuplot as
 intermediate in the latter case).
@@ -51,7 +51,7 @@ Optional arguments
   -w,-h   Width and height (rectangular maze, default: 20)
   -t      Output type
           0: svg output (default)
-          1: png output using gnuplot (.plt) intermediate 
+          1: png output using gnuplot (.plt) intermediate
   -o      Prefix for .svg, .plt and .png outputs (default: maze)
 ```
 
@@ -59,3 +59,12 @@ Optional arguments
 
 The arcs in the circular mazes are plotted as parametric curves in gnuplot, and
 png can take quite long to render for large mazes.
+
+## NEW: Building with CMake
+
+For e.g. a debug build with Ninja you can use
+
+```
+cmake -B build -S . -GNinja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+```

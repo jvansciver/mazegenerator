@@ -1,14 +1,16 @@
 #ifndef BREADTHFIRSTSEARCH_H
 #define BREADTHFIRSTSEARCH_H
 
-#include "spanningtreealgorithm.h"
 #include <vector>
 
-class BreadthFirstSearch : public SpanningtreeAlgorithm {
- public:
+#include "spanningtreealgorithm.h"
+
+class BreadthFirstSearch : public SpanningtreeAlgorithm
+{
+public:
   std::vector<std::pair<int, int>> SpanningTree(int, const Graph&);
 
- private:
+private:
   std::vector<bool> visited;
   std::vector<int> currentlevel, nextlevel;
 };
